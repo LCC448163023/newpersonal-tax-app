@@ -1,0 +1,12 @@
+{
+  "name": "income-tax-detail-mock",
+  "private": true,
+  "version": "0.1.0",
+  "description": "复刻：收入纳税明细 页面（静态版）",
+  "scripts": {
+    "dev": "serve -l 5173 ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

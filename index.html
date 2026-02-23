@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>收入纳税明细</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="phone">
+      <header class="nav" role="banner">
+        <button class="nav__left" type="button" aria-label="返回">
+          <span class="nav__backIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path
+                d="M15.5 4.5 8 12l7.5 7.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="nav__backText">返回</span>
+        </button>
+        <div class="nav__title" aria-label="页面标题">收入纳税明细</div>
+        <button class="nav__right" type="button">批量申诉</button>
+      </header>
+
+      <main class="content" role="main">
+        <section class="block block--summary" aria-label="汇总">
+          <div class="row row--summary">
+            <div class="row__left">
+              <span class="label">收入合计</span>
+              <span class="help" title="收入合计说明" aria-label="收入合计说明">?</span>
+              <span class="label">：</span>
+            </div>
+            <div class="row__right value value--primary" id="totalIncome">--</div>
+          </div>
+          <div class="divider"></div>
+          <div class="row row--summary">
+            <div class="row__left">
+              <span class="label">已申报税额合计</span><span class="label">：</span>
+            </div>
+            <div class="row__right value value--primary" id="totalTax">--</div>
+          </div>
+        </section>
+
+        <div class="spacer"></div>
+
+        <section class="list" aria-label="明细列表" id="list"></section>
+      </main>
+    </div>
+
+    <template id="tpl-item">
+      <article class="block block--item" role="button" tabindex="0">
+        <div class="item__top">
+          <div class="item__title">工资薪金</div>
+          <div class="item__month">2025-12</div>
+        </div>
+
+        <div class="item__line item__line--muted">
+          <span class="k">所得项目小类：</span><span class="v">正常工资薪金</span>
+        </div>
+
+        <div class="item__line item__line--muted item__line--chevron">
+          <span class="k">扣缴义务人：</span><span class="v v--nowrap">—</span>
+          <span class="chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path
+                d="M9 5.5 15.5 12 9 18.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </div>
+
+        <div class="item__line item__line--muted">
+          <span class="k">收入：</span><span class="v">0.00元</span>
+        </div>
+
+        <div class="item__line item__line--muted">
+          <span class="k">已申报税额：</span><span class="v">0.00元</span>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

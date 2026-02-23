@@ -1,0 +1,220 @@
+:root{
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #a7adb5;
+  --muted2:#8f96a3;
+  --line: #ececec;
+  --blue: #4881ea;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Segoe UI, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.phone{
+  min-height: 100vh;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 50px;
+  padding-top: env(safe-area-inset-top);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.nav__left,
+.nav__right{
+  position:absolute;
+  top: env(safe-area-inset-top);
+  height: 50px;
+  display:flex;
+  align-items:center;
+  border:0;
+  background: transparent;
+  padding: 0 14px;
+  font-size: 17px;
+  line-height: 1;
+  cursor:pointer;
+}
+.nav__left{ left:0; color: #6f9ef2; gap:0; }
+.nav__right{ right:0; color: #6f9ef2; font-weight: 600; }
+.nav__title{
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+.nav__backIcon{
+  width: 22px;
+  height: 22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transform: translateY(-1px);
+}
+.nav__backIcon svg{ width: 22px; height: 22px; color: var(--blue); }
+.nav__backIcon svg path{ color: #6695ea; }
+.nav__backText{
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.content{
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+}
+
+.block{
+  background: var(--card);
+}
+.block--summary{
+  padding: 14px 16px;
+}
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+}
+.row--summary{
+  min-height: 32px;
+}
+.row__left{
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  font-size: 16px;
+  color: #2b2f33;
+}
+.row__right{
+  font-size: 18px;
+  font-weight: 400;
+  color: #2b2f33;
+}
+.label{ white-space: nowrap; }
+.value--primary{
+  font-variant-numeric: tabular-nums;
+}
+.help{
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid var(--blue);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--blue);
+  font-size: 11px;
+  transform: translateY(-1px);
+}
+.divider{
+  height: 1px;
+  background: var(--line);
+  margin: 10px 0;
+}
+.spacer{
+  height: 10px;
+  background: var(--bg);
+}
+
+.list{
+  display:flex;
+  flex-direction:column;
+}
+
+.block--item{
+  padding: 18px 16px;
+  border-bottom: 10px solid var(--bg);
+  outline: none;
+}
+.block--item:last-child{
+  border-bottom: 0;
+}
+.item__top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  margin-bottom: 10px;
+}
+.item__title{
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: .2px;
+  color: #161d2d;
+}
+.item__month{
+  font-size: 17px;
+  font-weight: 400;
+  color: #161d2d;
+  font-variant-numeric: tabular-nums;
+}
+.item__line{
+  display:flex;
+  align-items:center;
+  gap: 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #2b2f33;
+}
+.item__line--muted{
+  color: var(--muted);
+}
+.k{
+  color: inherit;
+}
+.v{
+  color: inherit;
+}
+.v--strong{ font-variant-numeric: tabular-nums; }
+.v--nowrap{
+  display:inline-block;
+  max-width: 265px;
+  overflow:hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.item__line--chevron{
+  position: relative;
+  padding-right: 20px;
+}
+.chevron{
+  position:absolute;
+  right:0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c8ccd3;
+  width: 18px;
+  height: 18px;
+  line-height: 1;
+}
+.chevron svg{ width: 18px; height: 18px; }
+
+.block--item:active{
+  background: #f7f8fa;
+}
+.block--item:focus-visible{
+  box-shadow: 0 0 0 3px rgba(47,125,246,.18) inset;
+}
+
+@media (max-width: 360px){
+  .item__title{ font-size: 20px; }
+  .item__month{ font-size: 18px; }
+  .row__right{ font-size: 17px; }
+}
